@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DersNabzı Mobil: tarayıcıda dene</title>
+<meta name="description" content="Çalışırken dikkatinin nerede dağıldığını gösteren DersNabzı Mobil uygulamasının web denemesi.">
+<meta name="theme-color" content="#0C3A4E">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main>
+  <section id="giris">
+    <h1>DersNabzı</h1>
+    <p class="slogan">Çalışırken dikkatinin nerede dağıldığını gör.</p>
+    <form id="form" novalidate>
+      <label for="konu">Ne çalışacaksın?</label>
+      <input id="konu" maxlength="60" autocomplete="off" enterkeyhint="go" aria-describedby="konuHata">
+      <p id="konuHata" class="hata" role="alert"></p>
+      <button class="ana" type="submit">Oturumu başlat</button>
+      <button class="sade" type="button" id="ornek">Kamerasız örnek oturum</button>
+    </form>
+    <p class="not">Görüntün kaydedilmez ve cihazından çıkmaz.</p>
+    <p id="girisHata" class="hata" role="alert"></p>
+    <h2>Geçmiş oturumlar</h2>
+    <p id="bos" class="soluk">Henüz oturum yok. İlkini bitirdiğinde raporu burada görünecek.</p>
+    <ul id="liste"></ul>
+    <p class="hakkinda">Bu sayfa, Kotlin ile yazılan Android uygulamasının tarayıcı denemesidir. Skor hesabı aynıdır, yüz algılama kütüphanesi farklıdır. <a href="https://github.com/semihuzel/dersnabzi-mobil">Kaynak kod</a></p>
+  </section>
+
+  <section id="oturum" hidden>
+    <div class="ust"><h2 id="oturumKonu"></h2><span id="sure">0:00</span></div>
+    <div class="kamera">
+      <video id="video" playsinline muted></video>
+      <p id="ornekKutu" hidden>Örnek veri: kamera kullanılmıyor, değerler yapay.</p>
+    </div>
+    <p id="skor">–</p>
+    <p id="durum" role="status">Hazırlanıyor</p>
+    <canvas id="grafik" role="img" aria-label="Dikkat grafiği"></canvas>
+    <button class="ana" id="bitir">Bitir ve raporu gör</button>
+    <button class="sade" id="vazgec">Kaydetmeden çık</button>
+  </section>
+
+  <section id="rapor" hidden>
+    <h2 id="raporKonu"></h2>
+    <p id="raporTarih" class="soluk"></p>
+    <p id="raporOrnek" class="uyari" hidden>Örnek veri: kamera kullanılmadı, değerler yapay.</p>
+    <p id="ortalama"></p>
+    <p class="soluk">ortalama dikkat / 100</p>
+    <dl class="sayilar">
+      <div><dd id="rSure"></dd><dt>Süre</dt></div>
+      <div><dd id="rUzun"></dd><dt>En uzun odak</dt></div>
+      <div><dd id="rDagilma"></dd><dt>Dağılma</dt></div>
+    </dl>
+    <h3>Dikkatin akışı</h3>
+    <canvas id="raporGrafik" role="img" aria-label="Oturum boyunca dikkat grafiği"></canvas>
+    <h3>Süre dağılımı</h3>
+    <ul id="dagilim"></ul>
+    <button class="ana" id="yeni">Yeni oturum</button>
+    <button class="sade sil" id="sil">Oturumu sil</button>
+  </section>
+</main>
+<script type="module" src="uygulama.js"></script>
+</body>
+</html>

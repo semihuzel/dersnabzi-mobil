@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="zemin">#F5F7F8</color>
+    <color name="yuzey">#FFFFFF</color>
+    <color name="metin">#17242D</color>
+    <color name="metin_soluk">#5A6B76</color>
+    <color name="cizgi">#D5DDE2</color>
+    <color name="ana">#12506B</color>
+    <color name="ana_koyu">#0C3A4E</color>
+    <!-- Dikkat durumları -->
+    <color name="odakli">#1F7A55</color>
+    <color name="daginik">#B45F06</color>
+    <color name="goz_kapali">#B3261E</color>
+    <color name="yuz_yok">#6A7780</color>
+</resources>

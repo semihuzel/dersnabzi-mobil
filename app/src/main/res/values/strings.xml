@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uygulama_adi">DersNabzı</string>
+    <string name="slogan">Çalışırken dikkatinin nerede dağıldığını gör.</string>
+    <string name="konu_ipucu">Ne çalışacaksın?</string>
+    <string name="konu_bos">Önce bir konu yaz</string>
+    <string name="baslat">Oturumu başlat</string>
+    <string name="ornek">Kamerasız örnek oturum</string>
+    <string name="gecmis">Geçmiş oturumlar</string>
+    <string name="bos">Henüz oturum yok. İlkini bitirdiğinde raporu burada görünecek.</string>
+    <string name="gizlilik">Görüntün kaydedilmez ve telefondan çıkmaz.</string>
+    <string name="ornek_etiketi">örnek veri</string>
+    <string name="ornek_uyari">Örnek veri: kamera kullanılmıyor, değerler yapay.</string>
+    <string name="hazirlaniyor">Hazırlanıyor</string>
+    <string name="kalibrasyon">Çalıştığın yere bak, ayarlanıyor</string>
+    <string name="yuzunu_goster">Yüzünü kadraja al</string>
+    <string name="analiz_hatasi">Yüz analizi çalışmadı</string>
+    <string name="bitir">Bitir ve raporu gör</string>
+    <string name="izin_gerekli">Oturum için kamera izni gerekli</string>
+    <string name="kamera_hatasi">Kamera açılamadı</string>
+    <string name="cok_kisa">Rapor için birkaç saniye daha gerekli</string>
+    <string name="cikis_baslik">Oturumdan çıkılsın mı?</string>
+    <string name="cikis_mesaj">Bu oturum kaydedilmeyecek.</string>
+    <string name="cik">Kaydetmeden çık</string>
+    <string name="devam">Devam et</string>
+    <string name="ortalama">ortalama dikkat / 100</string>
+    <string name="sure">Süre</string>
+    <string name="en_uzun">En uzun odak</string>
+    <string name="dagilma">Dağılma</string>
+    <string name="akis">Dikkatin akışı</string>
+    <string name="dagilim">Süre dağılımı</string>
+    <string name="paylas">Raporu paylaş</string>
+    <string name="sil">Oturumu sil</string>
+    <string name="vazgec">Vazgeç</string>
+    <string name="sil_baslik">Oturum silinsin mi?</string>
+    <string name="sil_mesaj">Rapor ve ölçümler kalıcı olarak silinir.</string>
+</resources>
