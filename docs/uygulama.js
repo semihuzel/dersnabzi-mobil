@@ -98,8 +98,14 @@ function ciz(tuval, olcumler) {
 }
 
 // --- Yüz algılama ---
-async function algilayiciYukle() {
-  if (algilayici) return algilayici;
+let yukleme = null;
+function algilayiciYukle() {
+  // Aynı anda iki kez yüklenmesin; hata olursa sonraki deneme baştan başlasın.
+  yukleme ??= yukle().catch((e) => { yukleme = null; throw e; });
+  return yukleme;
+}
+
+async function yukle() {
   const { FaceLandmarker, FilesetResolver } = await import(`${KUTUPHANE}/vision_bundle.mjs`);
   const dosyalar = await FilesetResolver.forVisionTasks(`${KUTUPHANE}/wasm`);
   algilayici = await FaceLandmarker.createFromOptions(dosyalar, {
@@ -109,7 +115,6 @@ async function algilayiciYukle() {
     outputFaceBlendshapes: true,
     outputFacialTransformationMatrixes: true,
   });
-  return algilayici;
 }
 
 function yuzOku(video) {
@@ -198,6 +203,8 @@ function kapat() {
 
 $("form").onsubmit = (e) => { e.preventDefault(); baslat(false); };
 $("konu").oninput = () => { $("konuHata").textContent = ""; };
+// Konu yazılırken model arka planda yüklensin, oturum beklemeden başlasın.
+$("konu").onfocus = () => algilayiciYukle().catch(() => {});
 $("ornek").onclick = () => baslat(true);
 $("vazgec").onclick = () => { kapat(); girisGoster(); };
 $("bitir").onclick = () => {
